@@ -984,7 +984,8 @@ const LOGIN_CODE_MASTER=Object.freeze({
  'AR':'ARIE RATNA',
  'IR':'IRFAN RAMDANI',
  'AN':'ANDINI',
- 'DI':'DINANJAR'
+ 'DI':'DINANJAR',
+ '1':'GENERAL'
 });
 function resolveLoginCode(code){return LOGIN_CODE_MASTER[String(code||'').trim().toLocaleUpperCase('id-ID')]||'';}
 function showLoginError(){
@@ -1685,6 +1686,30 @@ $('noticeList').addEventListener('click',e=>{
 });
 renderNotices();poll();
 setInterval(()=>{if(gsSyncBusy)return;if(pending().length)sendGoogleSync();else if(pendingUserHistory.length)sendUserHistory();else poll()},12000);
+})();
+</script>
+<style>
+body.view-only button[disabled],body.view-only .scan-row .f-scan,body.view-only .scan-row .f-status,body.view-only .scan-actions,body.view-only .scan-hint{display:none!important}
+body.view-only input[disabled],body.view-only select[disabled],body.view-only textarea[disabled]{opacity:.7;cursor:not-allowed}
+</style>
+<script>
+/* Mode lihat saja untuk user GENERAL */
+(()=>{
+const OK='[data-tab],[data-all],[data-close],[data-filter-type],[id$="FilterBar"] *,#histAll button,#attMonth,#attDate,#lineFilter,#attSearch,#toggleAbsent,#closeAbsentDashboard,#messageBell,#closeNotices,#markNoticesRead,#toggleResumeGH,#closeResumeGH';
+const viewer=()=>currentUser==='GENERAL';
+const lock=()=>document.querySelectorAll('input,select,textarea,button').forEach(el=>{if(!el.disabled&&!el.matches(OK))el.disabled=true});
+const oldPersist=persist;
+window.persist=()=>{if(!viewer())oldPersist()};
+const oldLogin=submitLogin;
+window.submitLogin=code=>{
+ oldLogin(code);
+ if(!viewer())return;
+ document.body.classList.add('view-only');
+ $('userSessionDisplay').textContent='LOGIN: GENERAL (LIHAT SAJA)';
+ lock();
+ new MutationObserver(lock).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ ['paste','drop','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest(OK)){e.preventDefault();e.stopImmediatePropagation()}},true));
+};
 })();
 </script>
 </body></html>
