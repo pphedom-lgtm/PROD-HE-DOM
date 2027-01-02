@@ -71,6 +71,13 @@ body:has(#loginOverlay:not(.hidden)) .gs-progress{visibility:hidden!important}
 #loginOverlay .login-error,#loginOverlay #loginStatus .login-error *{color:#ffb4b4!important;background:transparent}
 #loginOverlay #loginNamePreview{color:#fff}
 </style>
+<style>
+#monthlyTable th .dayname{display:block;font-size:10px;font-weight:600;text-transform:none;letter-spacing:0;opacity:.85;margin-bottom:3px;white-space:nowrap}
+#monthlyTable th:has(.dayname){text-align:center;min-width:52px;padding-left:4px;padding-right:4px;white-space:nowrap}
+</style>
+<style>
+@media(max-width:600px){#monthlyTable th:last-child,#monthlyTable td:last-child{position:static!important}}
+</style>
 </head>
 <body>
 <title>PROD HE-DOM 2027</title>
@@ -1278,7 +1285,7 @@ let rows=employees.filter(e=>!(deletedManpowerMonths[month]||[]).includes(String
 const dayList=Array.from({length:days},(_,i)=>`${month}-${String(i+1).padStart(2,'0')}`);
 const isWeekend=dt=>{let z=new Date(dt+'T00:00:00').getDay();return z===0||z===6};
 const isHoliday=dt=>holidayDates.includes(dt);
-$('attHead').innerHTML='<tr><th>NO</th><th>NAMA</th><th>NIK</th><th>STATUS</th><th>BAGIAN</th><th>LINE</th>'+dayList.map(x=>`<th class="${isHoliday(x)?'holiday-col':(isWeekend(x)?'weekend-head':'')}" title="${isHoliday(x)?'LIBUR TANGGAL MERAH':''}">${x.slice(-2)}${isHoliday(x)?' 🔴':''}</th>`).join('')+'<th>TOTAL √</th><th>AKSI</th></tr>';
+$('attHead').innerHTML='<tr><th>NO</th><th>NAMA</th><th>NIK</th><th>STATUS</th><th>BAGIAN</th><th>LINE</th>'+dayList.map(x=>`<th class="${isHoliday(x)?'holiday-col':(isWeekend(x)?'weekend-head':'')}" title="${isHoliday(x)?'LIBUR TANGGAL MERAH':''}"><small class="dayname">${['Minggu','Senin','Selasa','Rabu','Kamis',"Jum'at",'Sabtu'][new Date(x+'T00:00').getDay()]}</small>${x.slice(-2)}${isHoliday(x)?' 🔴':''}</th>`).join('')+'<th>TOTAL √</th><th>AKSI</th></tr>';
 const statusFor=e=>{let a=getStatus(e.nama,d),v=a?a.v:((attendance[d]||{})[e.nik]||'');return String(v||'').trim().toUpperCase()};
 const dailyStatusCounts={GH:0,I:0,S:0,CTP:0,A:0,C:0};
 employees.forEach(e=>{let v=statusFor(e);if(v==='CUTI')v='C';if(Object.prototype.hasOwnProperty.call(dailyStatusCounts,v))dailyStatusCounts[v]++;});
