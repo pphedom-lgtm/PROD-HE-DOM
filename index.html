@@ -499,7 +499,7 @@ header{background:linear-gradient(110deg,#081a30,#123f6b)!important;border-botto
 <div class="scan-row">
 <div class="field f-month"><label>PILIH BULAN ABSENSI</label><input type="month" id="attMonth"></div>
 <div class="field f-date"><label>TANGGAL SCAN / INPUT</label><div style="display:flex;gap:6px;align-items:center"><input type="date" id="attDate" style="flex:1;min-width:0"><button class="btn primary" id="generateAttendance" type="button" style="white-space:nowrap;padding:9px 10px">⚡ GENERATE</button></div></div>
-<div class="field f-scan"><label>SCAN / KETIK NAMA ATAU NIK</label><input id="scanName" list="employeeList" placeholder="Scan barcode atau ketik nama..." autocomplete="off"><datalist id="employeeList"></datalist></div>
+<div class="field f-scan"><label>KETIK NAMA ATAU NIK YG TIDAK MASUK</label><input id="scanName" list="employeeList" placeholder="Scan barcode atau ketik nama..." autocomplete="off"><datalist id="employeeList"></datalist></div>
 <div class="field f-status"><label>KETERANGAN / STATUS ABSENSI</label><select id="scanStatus"><option value="√">HADIR</option><option value="S">SAKIT</option><option value="I">IZIN</option><option value="GH">GANTI HARI</option><option value="C">CUTI</option><option value="CTP">CUTI TANPA PROSEDUR</option><option value="A">ALFA</option></select></div>
 <div class="scan-actions"><button class="btn primary" id="markBtn">✓ SIMPAN STATUS</button><button class="btn light" id="clearScan">KOSONGKAN INPUT</button></div>
 </div>
