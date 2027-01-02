@@ -240,10 +240,11 @@ td.pmk-status-cell .inline-edit-cell{font-weight:900;text-align:center;border:1p
   0%,100% { background:#0756c8; box-shadow:0 0 0 0 rgba(0,105,255,.35); }
   50% { background:#35a5ff; box-shadow:0 0 0 5px rgba(0,105,255,.18); }
 }
+@keyframes orangeFlash{0%,100%{background:#ff8a00;box-shadow:0 0 0 0 #ff8a0066}50%{background:#ffb534;box-shadow:0 0 0 5px #ff8a0040}}
 #toggleResumeGH{
   color:#fff!important;
-  border:1px solid #0b62d6!important;
-  animation:resumeNamaBlueFlash .42s linear infinite;
+  border:1px solid #e06f00!important;
+  animation:orangeFlash .42s linear infinite;
   font-weight:900;
 }
 #toggleResumeGH:focus-visible{outline:3px solid #9bd0ff;outline-offset:3px}
@@ -456,17 +457,19 @@ header{background:linear-gradient(110deg,#081a30,#123f6b)!important;border-botto
 <header><div><h1>ABSENSI HEDOM</h1><small>Departemen Produksi • Master Absensi & Pengajuan OFF</small></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="userSessionDisplay" class="hidden"></div><div id="todayLabel"></div></div></header>
 <div class="wrap">
 <nav class="nav">
-<button class="active" data-tab="absensi">① ABSENSI</button><button data-tab="jam">② GANTI JAM</button><button data-tab="gh">③ GANTI HARI</button><button data-tab="cuti">④ CUTI</button>
+<button class="active" data-tab="absensi">ABSENSI</button><button data-tab="jam">GANTI JAM</button><button data-tab="gh">GANTI HARI</button><button data-tab="cuti">CUTI</button><button data-tab="hl">HL PAYROLL NOTE</button><button data-tab="claim">CLAIM PENGGAJIAN</button>
 </nav>
 <div class="notice-head" style="justify-content:flex-end;margin:-4px 0 10px">
- <button class="message-bell" id="messageBell" type="button" aria-label="Pesan aktivitas" title="Notifikasi aktivitas">✉️<span class="notice-count hidden" id="noticeCount">0</span></button>
+ <button class="message-bell claim-bell" id="claimBtn" type="button" aria-label="Claim penggajian">💰 Claim Penggajian<span class="notice-count hidden" id="claimCount">0</span></button>
+<button class="message-bell warn-bell hidden" id="warnBtn" type="button" aria-label="Peringatan PMK belum dibuat">⚠️Status Pmk<span class="notice-count" id="warnCount">0</span></button>
+<button class="message-bell" id="messageBell" type="button" aria-label="Pesan aktivitas" title="Notifikasi aktivitas">✉️Aktivitas User<span class="notice-count hidden" id="noticeCount">0</span></button>
 </div>
 <div class="notice-panel hidden" id="noticePanel">
  <div class="actions" style="justify-content:space-between;margin:0 0 6px"><h3 style="margin:0">🔔 PESAN PERUBAHAN DATA</h3><div><button class="btn light" id="markNoticesRead" type="button">TANDAI DIBACA</button> <button class="btn danger" id="closeNotices" type="button">✕</button></div></div>
  <div id="noticeList"></div>
 </div>
 <div class="sync-panel panel">
- <div class="actions" style="justify-content:space-between;align-items:center;margin-top:0"><h3>☁️ Server PP HEDOM — PENYIMPANAN OTOMATIS</h3><div class="gs-progress" id="gsProgress" role="status" aria-live="polite">
+ <div class="actions" style="justify-content:space-between;align-items:center;margin-top:0"><h3>⚡ Server PP HEDOM — PENYIMPANAN OTOMATIS</h3><div class="gs-progress" id="gsProgress" role="status" aria-live="polite">
  <div class="gs-progress-card">
   <div class="gs-progress-icon" id="gsProgressIcon">⚡</div>
   <div class="gs-progress-title" id="gsProgressTitle">Menghubungkan Server PP HEDOM</div>
@@ -541,31 +544,12 @@ header{background:linear-gradient(110deg,#081a30,#123f6b)!important;border-botto
 <div class="panel att-summary">
 <div class="att-dashboard-heading"><div><span class="att-dashboard-kicker">MONITORING PERSONEL</span><h2>Dashboard Absensi Karyawan</h2></div><span class="att-live-dot">DATA MASTER</span></div>
 <div class="stats att-dashboard-cards">
-
-<div class="stat att-card att-card-total">
-  <div><b id="sumEmployees">0</b><span>TOTAL MANPOWER</span></div>
-</div>
-
-<div class="stat att-card att-card-kontrak">
-  <div><b id="sumKontrak">0</b><span>TOTAL KARYAWAN KONTRAK</span></div>
-</div>
-
-<div class="stat att-card att-card-tetap">
-  <div><b id="sumTetap">0</b><span>TOTAL KARYAWAN TETAP</span></div>
-</div>
-
-<div class="stat att-card att-card-magang">
-  <div><b id="sumMagang">0</b><span>TOTAL MAGANG</span></div>
-</div>
-
-<div class="stat att-card att-card-hl">
-  <div><b id="sumHL">0</b><span>TOTAL HL</span></div>
-</div>
-
-<div class="stat att-card att-card-pkl">
-  <div><b id="sumPKL">0</b><span>TOTAL PKL</span></div>
-</div>
-
+<div class="stat att-card att-card-total"><div class="att-card-icon">🧑</div><div><b id="sumEmployees">0</b><span>TOTAL MANPOWER</span></div></div>
+<div class="stat att-card att-card-kontrak"><div class="att-card-icon">🧑</div><div><b id="sumKontrak">0</b><span>TOTAL KARYAWAN KONTRAK</span></div></div>
+<div class="stat att-card att-card-tetap"><div class="att-card-icon">🧑</div><div><b id="sumTetap">0</b><span>TOTAL KARYAWAN TETAP</span></div></div>
+<div class="stat att-card att-card-magang"><div class="att-card-icon">🧑</div><div><b id="sumMagang">0</b><span>TOTAL MAGANG</span></div></div>
+<div class="stat att-card att-card-hl"><div class="att-card-icon">🧑</div><div><b id="sumHL">0</b><span>TOTAL HL</span></div></div>
+<div class="stat att-card att-card-pkl"><div class="att-card-icon">🧑</div><div><b id="sumPKL">0</b><span>TOTAL PKL</span></div></div>
 </div>
 </div>
 <div class="panel attendance-filter-panel">
@@ -593,6 +577,19 @@ header{background:linear-gradient(110deg,#081a30,#123f6b)!important;border-botto
 <p class="note">Status tanggal otomatis mengikuti data GANTI HARI (GH) dan CUTI (C). Anda juga dapat memilih status atau mengetik keterangan manual.</p>
 </div>
 </section>
+<section id="tab-hl" class="hidden" hidden><div class="panel">
+<h2>HL Payroll Note</h2>
+<div class="hl-bar"><label>BULAN GAJI <input id="hlMonth" type="month" min="2027-01"></label><label>CARI <input id="hlSearch" placeholder="Nama / NIK"></label></div>
+<p class="note" id="hlInfo"></p>
+<div class="hl-wrap"><table><thead><tr><th>NO</th><th>NAMA</th><th>NIK</th><th>STATUS</th><th>BAGIAN</th><th>LINE</th><th>HADIR</th><th>GAJI Rp</th></tr></thead><tbody id="hlRows"></tbody></table></div>
+</div></section>
+<section id="tab-claim" class="hidden" hidden><div class="panel">
+<h2>Claim Penggajian</h2>
+<div class="cl-form"><label>NO<input id="clNo" readonly></label><label>NAMA<input id="clNama" list="clList" autocomplete="off" placeholder="Ketik nama"></label><datalist id="clList"></datalist><label>NIK<input id="clNik" readonly></label><label>STATUS<input id="clStatusK" readonly></label><label>BAGIAN<input id="clBagian" readonly></label><label>LINE<input id="clLine" readonly></label><label>STANDARD Rp<input id="clStd" inputmode="numeric" placeholder="Rp 0"></label><label>ACTUAL Rp<input id="clAct" inputmode="numeric" placeholder="Rp 0"></label><label>KURANG Rp<input id="clKurang" readonly placeholder="Otomatis"></label><label>STATUS CLAIM<input value="Open" readonly></label></div>
+<div id="clDrop">📎 Tarik foto ke sini, atau klik untuk pilih dari galeri (maks. 5)<input id="clFile" type="file" accept="image/*" multiple hidden><div id="clPrev"></div></div>
+<button class="btn primary" id="clSave" type="button">SIMPAN CLAIM</button>
+<div class="hl-wrap"><table><thead><tr><th>NO</th><th>NAMA</th><th>NIK</th><th>STATUS</th><th>BAGIAN</th><th>LINE</th><th>STANDARD Rp</th><th>ACTUAL Rp</th><th>KURANG Rp</th><th>LAMPIRAN</th><th>STATUS CLAIM</th></tr></thead><tbody id="clRows"></tbody></table></div>
+</div></section>
 <section id="tab-jam" class="hidden">
 <div class="panel"><div class="actions" style="justify-content:space-between;margin:0"><h2 style="margin:0">Master Jam Pulang</h2><button class="btn primary" id="toggleMasterJam" type="button">🕒 LIHAT MASTER JAM PULANG</button></div><div id="masterJamContent" class="hidden" style="margin-top:12px">
 <div class="tablewrap" style="max-height:none"><table style="min-width:320px"><thead><tr><th>HARI</th><th>JAM PULANG</th></tr></thead><tbody>
@@ -617,13 +614,13 @@ header{background:linear-gradient(110deg,#081a30,#123f6b)!important;border-botto
 <div class="tablewrap"><table><thead><tr><th>NAMA</th><th>NIK</th><th>STATUS</th><th>TANGGAL HKW</th><th>TANGGAL OFF</th><th>JAM PULANG</th><th>HARI</th><th>JAM</th><th>FORM PMK</th><th>PMK DI BUAT OLEH</th><th>TANGGAL PEMBUATAN PMK</th><th>AKSI</th></tr></thead><tbody id="jamRows"></tbody></table></div></div>
 </section>
 <section id="tab-gh" class="hidden">
-<div class="panel"><div class="actions" style="justify-content:space-between"><h2>Modul Ganti Hari</h2><div class="actions" style="margin:0"><button class="btn danger" onclick="clearModuleData('gh')">⌫ HAPUS SEMUA DATA</button><button class="btn" style="background:#0b8060;color:white" id="toggleResumeGH" type="button">📊 RESUME NAMA</button><button class="btn primary" id="toggleGh">＋ INPUT</button><button class="btn danger closeModule" data-close="gh">✕ TUTUP MODUL</button></div></div><div id="ghForm" class="hidden"><div class="grid">
+<div class="panel"><div class="actions" style="justify-content:space-between"><h2>Modul Ganti Hari</h2><div class="actions" style="margin:0"><button class="btn danger" onclick="clearModuleData('gh')">⌫ HAPUS SEMUA DATA</button><button class="btn" style="color:#fff" id="toggleResumeGH" type="button">Ganti Hari/MP Total</button><button class="btn primary" id="toggleGh">＋ INPUT</button><button class="btn danger closeModule" data-close="gh">✕ TUTUP MODUL</button></div></div><div id="ghForm" class="hidden"><div class="grid">
 <div class="field"><label>NAMA</label><input id="ghNama" list="employeeList" placeholder="Nama karyawan"></div><div class="field"><label>NIK</label><input id="ghNik" placeholder="NIK"></div>
 <div class="field"><label>TANGGAL HKW</label><input id="ghHKW" type="date"></div><div class="field"><label>TANGGAL OFF</label><input id="ghOff" type="date"></div>
 <div class="field"><label>KETERANGAN</label><input id="ghKet" placeholder="Ketik keterangan manual"></div><div class="field"><label>PMK DI BUAT OLEH</label><input id="ghPembuat" placeholder="Input manual"></div>
 <div class="field"><label>PMK</label><input id="ghPMK" readonly readonly></div><div class="field"><label>TANGGAL PEMBUATAN PMK</label><input id="ghTanggalBuat" readonly type="date" readonly></div>
 </div><div class="actions"><button type="button" class="btn primary" id="saveGH">＋ SIMPAN GANTI HARI</button><button class="btn light" id="resetGH">RESET</button><button class="btn danger" id="closeGHForm">✕ TUTUP FORM</button></div></div>
-</div><div class="panel resume-floating" id="resumeGHPanel"><div class="actions" style="justify-content:space-between;margin-top:0"><h2>📊 RESUME GANTI HARI PER NAMA</h2><div class="actions" style="margin:0"><button class="btn danger" type="button" id="closeResumeGH">✕ TUTUP RESUME</button></div></div><div class="stats" style="grid-template-columns:repeat(3,minmax(120px,1fr))"><div class="stat"><b id="resumeGHTotal">0</b><span>TOTAL GANTI HARI</span></div><div class="stat"><b id="resumeGHDone">0</b><span>SUDAH AMBIL</span></div><div class="stat"><b id="resumeGHLeft">0</b><span>BELUM AMBIL</span></div></div><div class="actions"><input id="resumeGHSearch" placeholder="Cari nama karyawan..." style="max-width:320px"></div><div class="tablewrap"><table style="min-width:560px"><thead><tr><th>NAMA</th><th>TOTAL GANTI HARI</th><th>SUDAH AMBIL</th><th>BELUM AMBIL</th></tr></thead><tbody id="resumeGHRows"></tbody></table></div><p style="font-size:12px;margin-bottom:0">Perhitungan otomatis berdasarkan kolom PMK: PMK terisi = Sudah Ambil; PMK kosong = Belum Ambil.</p></div><div class="panel"><h2>Data Ganti Hari</h2><div class="actions"><textarea id="pasteGH" rows="2" placeholder="Paste dari Excel: NO | NAMA | NIK | TANGGAL HKW | TANGGAL OFF | KETERANGAN | PMK DI BUAT OLEH"></textarea><button class="btn primary" id="pasteGHBtn">TEMPEL DATA EXCEL</button><button class="btn light" id="exportGH">SALIN DATA</button></div>
+</div><div class="panel resume-floating" id="resumeGHPanel"><div class="actions" style="justify-content:space-between;margin-top:0"><h2>RESUME GANTI HARI PER NAMA</h2><div class="actions" style="margin:0"><button class="btn danger" type="button" id="closeResumeGH">✕ TUTUP RESUME</button></div></div><div class="stats" style="grid-template-columns:repeat(3,minmax(120px,1fr))"><div class="stat"><b id="resumeGHTotal">0</b><span>TOTAL GANTI HARI</span></div><div class="stat"><b id="resumeGHDone">0</b><span>SUDAH AMBIL</span></div><div class="stat"><b id="resumeGHLeft">0</b><span>BELUM AMBIL</span></div></div><div class="actions"><input id="resumeGHSearch" placeholder="Cari nama karyawan..." style="max-width:320px"></div><div class="tablewrap"><table style="min-width:560px"><thead><tr><th>NAMA</th><th>TOTAL GANTI HARI</th><th>SUDAH AMBIL</th><th>BELUM AMBIL</th></tr></thead><tbody id="resumeGHRows"></tbody></table></div><p style="font-size:12px;margin-bottom:0">Perhitungan otomatis berdasarkan kolom PMK: PMK terisi = Sudah Ambil; PMK kosong = Belum Ambil.</p></div><div class="panel"><h2>Data Ganti Hari</h2><div class="actions"><textarea id="pasteGH" rows="2" placeholder="Paste dari Excel: NO | NAMA | NIK | TANGGAL HKW | TANGGAL OFF | KETERANGAN | PMK DI BUAT OLEH"></textarea><button class="btn primary" id="pasteGHBtn">TEMPEL DATA EXCEL</button><button class="btn light" id="exportGH">SALIN DATA</button></div>
 <div class="column-filter-bar" id="ghFilterBar" aria-label="Filter semua kolom Ganti Hari"></div>
 <div class="tablewrap"><table><thead><tr><th>NAMA</th><th>NIK</th><th>TANGGAL HKW</th><th>TANGGAL OFF</th><th>KETERANGAN</th><th>PMK</th><th>PMK DI BUAT OLEH</th><th>TANGGAL PEMBUATAN PMK</th><th>AKSI</th></tr></thead><tbody id="ghRows"></tbody></table></div></div>
 </section>
@@ -649,7 +646,7 @@ let employees=SEED.employees, jam=SEED.jam, gh=SEED.gh, cuti=SEED.cuti, attendan
 let pendingSave=null;let pendingType='';let approvedDateConflicts=new Set();let editJam=-1,editGH=-1,editCuti=-1;let currentUser='';let loginSessionId='';
 function load(){try{let x=JSON.parse(localStorage.getItem('HEDOM_ABSENSI_V1')||'null');if(x){attendance=x.attendance||{};employees=x.employees||employees;jam=x.jam||jam;gh=x.gh||gh;cuti=x.cuti||cuti;deletedManpowerMonths=x.deletedManpowerMonths||{};holidayDates=x.holidayDates||[];historyUser=Array.isArray(x.historyUser)?x.historyUser:[];}}catch(e){}}
 const GS_URL_KEY='HEDOM_GOOGLE_SHEETS_WEBAPP_URL';
-const GS_DEFAULT_URL='https://script.google.com/macros/s/AKfycbzO1KoWlhlq3P487nsHcsI_vATHy4xw3zLrnFZBCoG6Ld1qs5Qt_Q5u5urU5S9t_7zi4g/exec';
+const GS_DEFAULT_URL='https://script.google.com/macros/s/AKfycbx-CI9V3PI6KCSJ2DKl8WYwk8kWzhZcWDP34ejzlfSW_-Z97l5xZWZZZ7_vJuK4eUw/exec';
 const GS_SYNC_KEY='HEDOM_SYNC_2026';
 let gsSyncTimer=null,gsSyncBusy=false,gsSyncRequestId='',gsSyncTimeout=null;
 let gsSyncAction='',gsLocalDirty=false,gsLastRemoteLoad=0;
@@ -711,7 +708,7 @@ function renderNotices(){
  const unread=unreadActivityIds.size;count.textContent=unread>99?'99+':String(unread);count.classList.toggle('hidden',unread===0);
  list.innerHTML=entries.length?entries.slice(0,150).map(h=>`<div class="notice-item"><b>${esc(h.user||'USER')}</b> • ${esc(h.aksi||'PERUBAHAN')}<br><strong>${esc(h.modul||'MODUL')}</strong><br>${esc(h.detail||'Ada perubahan data.')}<time>${esc(h.waktu?new Date(h.waktu).toLocaleString('id-ID'):'')}</time></div>`).join(''):'<div class="notice-empty">Belum ada riwayat perubahan.</div>';
 }
-function addActivityNotice(entry,play=true){if(!entry||!entry.id)return;unreadActivityIds.add(entry.id);saveNoticeState();renderNotices();if(play)playNoticeSound();}
+function addActivityNotice(entry,play=true){if(!entry||!entry.id||entry.aksi==='LOGIN')return;unreadActivityIds.add(entry.id);saveNoticeState();renderNotices();if(play)playNoticeSound();}
 function receiveRemoteNotices(remoteHistory){
  if(!Array.isArray(remoteHistory))return;
  const known=new Set((historyUser||[]).map(x=>x.id));
@@ -1076,7 +1073,7 @@ $('saveHolidayDates').onclick=saveHolidayDatesFromInput;
 $('clearHolidayDates').onclick=()=>{const month=$('attMonth').value||'';const pass=prompt('Masukkan password Y untuk menghapus tanggal merah bulan '+(month||'semua')+':');if(pass===null)return;if(pass!=='Y'){alert('Password salah.');return;}if(!confirm('Hapus semua tanggal merah '+(month?'bulan '+month:'')+'?'))return;holidayDates=holidayDates.filter(d=>month&&!d.startsWith(month));persist();renderAttendance();renderHolidayDates();toast('Tanggal merah berhasil dihapus.');};$('attDate').value=today();$('attMonth').value=today().slice(0,7);$('attMonth').addEventListener('change',()=>{renderAttendance();renderHolidayDates();});$('employeeList').innerHTML=employees.map(e=>`<option value="${esc(e.nama)}">${esc(e.nik)} • ${esc(e.line)}</option>`).join('');refreshEmployeeSuggestions();
 renderAll();
 function activateModule(tab){
-  const allowed=['absensi','jam','gh','cuti'];
+  const allowed=['absensi','jam','gh','cuti','hl','claim'];
   if(!allowed.includes(tab)) tab='absensi';
 
   // Satu pengendali tampilan untuk SEMUA cara membuka modul.
@@ -1647,7 +1644,7 @@ function merge(list){
  [...unreadActivityIds].forEach(id=>{if(!keepIds.has(id))unreadActivityIds.delete(id)});
  if(!keepIds.has(openId))openId='';
  document.getElementById('histAll')?.remove();
- const others=fresh.filter(h=>h.user!==currentUser);
+ const others=fresh.filter(h=>h.user!==currentUser&&h.aksi!=='LOGIN');
  if(seeded)others.forEach(h=>unreadActivityIds.add(h.id));
  saveNoticeState();
  if(seeded&&others.length)playNoticeSound();
@@ -1670,27 +1667,30 @@ const COL=['WAKTU','USER','AKSI','MODUL','DETAIL','EVENT ID'];
 const vals=h=>[when(h),h.user,h.aksi,h.modul,h.detail,h.id];
 let openId='';
 window.renderNotices=()=>{
- const n=unreadActivityIds.size;
+ const shown=historyUser.filter(h=>h.aksi!=='LOGIN'),n=shown.filter(h=>unreadActivityIds.has(h.id)).length;
  $('noticeCount').textContent=n>99?'99+':n;$('noticeCount').classList.toggle('hidden',!n);
- $('noticeList').innerHTML='<button type="button" class="btn light" data-all>Lihat semua USER HISTORY</button>'+(historyUser.slice(0,150).map(h=>`<div class="notice-item${unreadActivityIds.has(h.id)?' unread':''}" data-id="${esc(h.id)}" tabindex="0"><b>${esc(h.user)}</b> ${esc(h.aksi)} di <strong>${esc(h.modul)}</strong><br>${esc(h.detail)}<time>${esc(when(h))}</time>${h.id===openId?'<dl>'+vals(h).map((v,i)=>`<dt>${COL[i]}</dt><dd>${esc(v)}</dd>`).join('')+'</dl><b>Klik lagi untuk membuka modul</b>':''}</div>`).join('')||'<div class="notice-empty">Belum ada riwayat perubahan.</div>');
+ $('noticeList').innerHTML='<button type="button" class="btn light" data-all>Lihat semua USER HISTORY</button>'+(shown.slice(0,150).map(h=>`<div class="notice-item${unreadActivityIds.has(h.id)?' unread':''}" data-id="${esc(h.id)}" tabindex="0"><b>${esc(h.user)}</b> ${esc(h.aksi)} di <strong>${esc(h.modul)}</strong><br>${esc(h.detail)}<time>${esc(when(h))}</time></div>`).join('')||'<div class="notice-empty">Belum ada riwayat perubahan.</div>');
 };
 function go(h){
- const tab={'ABSENSI':'absensi','GANTI JAM':'jam','GANTI HARI':'gh','CUTI':'cuti','MASTER KARYAWAN':'absensi'}[h.modul];
- if(!tab)return;
- document.querySelector(`[data-tab="${tab}"]`).click();
+ const tab={'ABSENSI':'absensi','GANTI JAM':'jam','GANTI HARI':'gh','CUTI':'cuti','MASTER KARYAWAN':'absensi','CLAIM PENGGAJIAN':'claim'}[h.modul];
+ if(tab==='claim'){$('noticePanel').classList.add('hidden');window.openClaim(s(h.detail).split(' • ')[2]);return;}
  $('noticePanel').classList.add('hidden');
- const date=s(h.detail).match(/\d{4}-\d{2}-\d{2}/);
- if(tab==='absensi'&&date){$('attDate').value=date[0];$('attDate').dispatchEvent(new Event('change'))}
+ if(!tab)return;
+ document.querySelector(`.nav button[data-tab="${tab}"]`).click();
+ document.querySelectorAll('#tab-'+tab+' [id$="FilterBar"] :is(input,select), #attSearch').forEach(el=>{if(el.value){el.value='';['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));}});
+ const parts=s(h.detail).split(' • '),iso=s(h.detail).match(/\d{4}-\d{2}-\d{2}/)?.[0];
+ if(tab==='absensi'&&iso){$('attMonth').value=iso.slice(0,7);$('attMonth').dispatchEvent(new Event('change'));$('attDate').value=iso;$('attDate').dispatchEvent(new Event('change'))}
  setTimeout(()=>{
-  const name=s(h.detail).split(' • ')[0].toLowerCase();
-  const row=[...document.querySelectorAll('#tab-'+tab+' tr')].find(r=>r.textContent.toLowerCase().includes(name));
-  const el=row||$('tab-'+tab);
-  el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),3000);
- },300);
+  const name=parts[0].trim().toLowerCase();
+  const text=r=>(r.textContent+' '+[...r.querySelectorAll('input,select')].map(e=>e.value).join(' ')).toLowerCase();
+  const rows=name?[...document.querySelectorAll('#tab-'+tab+' tbody tr')].filter(r=>text(r).includes(name)):[];
+  const el=rows.find(r=>iso&&text(r).includes(iso))||rows[0]||$('tab-'+tab);
+  el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),4000);
+ },400);
 }
 function table(){
  const d=document.createElement('div');d.id='histAll';
- d.innerHTML='<button type="button" class="btn danger">Tutup</button><table><tr>'+COL.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+historyUser.map(h=>'<tr>'+vals(h).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>';
+ d.innerHTML='<button type="button" class="btn danger">Tutup</button><table><tr>'+COL.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+historyUser.filter(h=>h.aksi!=='LOGIN').map(h=>'<tr>'+vals(h).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>';
  d.onclick=e=>{e.stopPropagation();if(e.target.tagName==='BUTTON')d.remove()};
  document.body.appendChild(d);
 }
@@ -1700,8 +1700,8 @@ $('noticeList').addEventListener('click',e=>{
  const id=e.target.closest('[data-id]')?.dataset.id,h=historyUser.find(x=>x.id===id);
  if(!h)return;
  unreadActivityIds.delete(id);saveNoticeState();
- if(openId===id){openId='';go(h)}else openId=id;
  renderNotices();
+ go(h);
 });
 renderNotices();poll();
 setInterval(()=>{if(gsSyncBusy)return;if(pending().length)sendGoogleSync();else if(pendingUserHistory.length)sendUserHistory();else poll()},12000);
@@ -1714,7 +1714,7 @@ body.view-only input[disabled],body.view-only select[disabled],body.view-only te
 <script>
 /* Mode lihat saja untuk user GENERAL */
 (()=>{
-const OK='[data-tab],[data-all],[data-close],[data-filter-type],[id$="FilterBar"] *,#histAll button,#attMonth,#attDate,#lineFilter,#attSearch,#toggleAbsent,#closeAbsentDashboard,#messageBell,#closeNotices,#markNoticesRead,#toggleResumeGH,#closeResumeGH';
+const OK='#tab-claim *,#claimBtn,#claimClose,.claim-item,.hl-claim,#hlMonth,#hlSearch,#warnBtn,#warnClose,.warn-item,[data-tab],[data-all],[data-close],[data-filter-type],[id$="FilterBar"] *,#histAll button,#attMonth,#attDate,#lineFilter,#attSearch,#toggleAbsent,#closeAbsentDashboard,#messageBell,#closeNotices,#markNoticesRead,#toggleResumeGH,#closeResumeGH';
 const viewer=()=>currentUser==='GENERAL';
 const lock=()=>document.querySelectorAll('input,select,textarea,button').forEach(el=>{if(!el.disabled&&!el.matches(OK))el.disabled=true});
 const oldPersist=persist;
@@ -1729,6 +1729,233 @@ window.submitLogin=code=>{
  new MutationObserver(lock).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
  ['paste','drop','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest(OK)){e.preventDefault();e.stopImmediatePropagation()}},true));
 };
+})();
+</script>
+<style>
+.warn-bell{background:#d71920!important;color:#fff;margin-right:8px;animation:warnBlink .9s infinite}
+@keyframes warnBlink{50%{opacity:.35;box-shadow:0 0 0 7px #ff2b2b55}}
+.warn-bell.hidden,#warnModal.hidden{display:none!important}
+#warnModal{position:fixed;inset:0;z-index:9999;background:#06152999;display:flex;align-items:center;justify-content:center;padding:14px}
+.warn-box{background:#fff;border-radius:14px;border-top:6px solid #d71920;width:min(520px,100%);max-height:85vh;overflow:auto;padding:16px}
+.warn-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.warn-head h3{margin:0}
+.warn-set{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:13px;font-weight:700}
+.warn-set input{width:70px;padding:7px;border:1px solid #c9d6e5;border-radius:8px}
+.warn-item{display:block;width:100%;text-align:left;border:1px solid #f1c3c3;background:#fff5f5;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;color:#173c61}
+.warn-item b{display:block}.warn-item small{color:#a40000;font-weight:700}
+tr.warn-focus td{outline:3px solid #d71920;outline-offset:-3px}
+</style>
+<div id="warnModal" class="hidden" role="dialog" aria-modal="true" aria-label="Peringatan PMK">
+ <div class="warn-box">
+  <div class="warn-head"><h3>⚠️ PMK Belum Dibuat</h3><button class="btn danger" id="warnClose" type="button">Tutup</button></div>
+  <label class="warn-set">Ingatkan mulai H- <input id="warnDays" type="number" min="0" max="60"> hari</label>
+  <div id="warnList"></div>
+ </div>
+</div>
+<script>
+/* Peringatan PMK belum dibuat menjelang tanggal OFF */
+(()=>{
+const KEY='HEDOM_WARN_DAYS',NAMES={jam:'Ganti Jam',gh:'Ganti Hari',cuti:'Cuti'};
+let days=3,items=[];
+try{const v=localStorage.getItem(KEY);if(v!==null)days=+v}catch(e){}
+const box=$('warnModal');
+const txt=v=>String(v??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function collect(){
+ const now=new Date(),base=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),out=[];
+ [['jam',jam,'formPMK'],['gh',gh,'pmk'],['cuti',cuti,'pmk']].forEach(([type,list,field])=>list.forEach(x=>{
+  const iso=parseDate(x.tanggalOff),done=String(x[field]??'').trim().toLowerCase();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)||['sudah','yes','done','complete','completed'].includes(done))return;
+  const left=Math.round((Date.parse(iso)-base)/86400000);
+  if(left<=days)out.push({type,nama:x.nama,nik:x.nik,off:x.tanggalOff,iso,left});
+ }));
+ return out.sort((a,b)=>a.left-b.left);
+}
+function refresh(){
+ items=collect();
+ $('warnCount').textContent=items.length;
+ $('warnBtn').classList.toggle('hidden',!items.length);
+ if(box.classList.contains('hidden'))return;
+ $('warnList').innerHTML=items.map((x,i)=>`<button type="button" class="warn-item" data-index="${i}"><b>${txt(x.nama)}</b>NIK ${txt(x.nik)} · OFF ${x.iso.split('-').reverse().join('/')}<br><small>${x.left<0?'TERLAMBAT '+(-x.left)+' hari':x.left?'H-'+x.left:'Hari H'} · ${NAMES[x.type]}</small></button>`).join('')||'<p class="note">Tidak ada data yang perlu diingatkan.</p>';
+}
+function go(x){
+ box.classList.add('hidden');
+ document.querySelector('.nav button[data-tab="'+x.type+'"]').click();
+ document.querySelectorAll('#tab-'+x.type+' [id$="FilterBar"] :is(input,select)').forEach(el=>{if(el.value){el.value='';['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));}});
+ setTimeout(()=>{
+  const row=[...document.querySelectorAll('#'+x.type+'Rows tr')].find(tr=>{const v=[...tr.cells].map(c=>c.querySelector('input,select')?.value??c.textContent.trim());return v.includes(String(x.nik))&&(v.includes(x.off)||v.includes(x.iso));});
+  if(!row){toast('Buka data '+x.nama+' di modul '+NAMES[x.type]);return;}
+  row.classList.add('warn-focus');row.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>row.classList.remove('warn-focus'),5000);
+ },400);
+}
+$('warnDays').value=days;
+$('warnDays').onchange=e=>{days=Math.min(60,Math.max(0,parseInt(e.target.value,10)||0));e.target.value=days;try{localStorage.setItem(KEY,days)}catch(e){}refresh()};
+$('warnBtn').onclick=()=>{box.classList.remove('hidden');refresh()};
+$('warnClose').onclick=()=>box.classList.add('hidden');
+$('warnList').onclick=e=>{const b=e.target.closest('.warn-item');if(b)go(items[b.dataset.index])};
+refresh();setInterval(()=>{if(box.classList.contains('hidden'))refresh()},3000);
+})();
+</script>
+<style>
+.claim-bell{background:#d71920!important;color:#fff!important;margin-right:8px;font-size:15px;font-weight:800}
+#claimModal{position:fixed;inset:0;z-index:9999;background:#06152999;display:flex;align-items:center;justify-content:center;padding:14px}
+#claimModal.hidden{display:none!important}
+.hl-bar{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700}.hl-bar input{display:block;margin-top:4px;padding:8px}
+.hl-wrap{overflow-x:auto}.hl-wrap table{width:100%;border-collapse:collapse;white-space:nowrap}
+.hl-wrap th,.hl-wrap td{border:1px solid #d5e0ec;padding:6px 8px;font-size:12px}
+.hl-claim{min-width:220px;padding:6px}
+tr.hl-close td{background:#ffb866!important}
+</style>
+<div id="claimModal" class="hidden" role="dialog" aria-modal="true" aria-label="Data claim penggajian">
+ <div class="warn-box"><div class="warn-head"><h3>💰 Claim Penggajian</h3><button class="btn danger" id="claimClose" type="button">Tutup</button></div><div id="claimList"></div></div>
+</div>
+<style>
+.cl-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.cl-form label{font-size:11px;font-weight:700}.cl-form input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px}
+#clDrop{border:2px dashed #7fa9d0;border-radius:12px;padding:18px;text-align:center;margin:12px 0;cursor:pointer;background:#f4f9ff}
+#clDrop.over{background:#dcefff}#clPrev img,#clRows img{width:54px;height:54px;object-fit:cover;border-radius:6px;margin:4px}
+#clSave{margin-bottom:12px}
+</style>
+<script>
+/* HL Payroll Note + Claim Penggajian */
+(()=>{
+const RATE=100000,STATUS=['Open','Sedang di ajukan','Close'],ADMIN=['HAERUDIN','ARIE RATNA','ANDINI'];
+const box=$('claimModal');
+const t=v=>String(v??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID'),num=v=>Number(String(v).replace(/\D/g,''));
+/* ---- HL ---- */
+const now=new Date(),nm=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>15?1:0),1);
+$('hlMonth').value=nm.getFullYear()+'-'+String(nm.getMonth()+1).padStart(2,'0');
+let lastHl='';
+function renderHl(force){
+ const m=$('hlMonth').value;if(!m)return;
+ const [y,mo]=m.split('-').map(Number);
+ const a=m==='2027-01'?'2026-11-16':new Date(Date.UTC(y,mo-2,16)).toISOString().slice(0,10),b=m+'-15';
+ const q=$('hlSearch').value.trim().toLowerCase();let total=0;
+ const rows=employees.filter(e=>/^HL\b/i.test(String(e.status).trim())&&(e.nama+' '+e.nik).toLowerCase().includes(q)).map((e,i)=>{
+  const n=Object.entries(attendance).filter(([d,day])=>d>=a&&d<=b&&day[e.nik]==='√').length;total+=n*RATE;
+  return `<tr><td>${i+1}</td><td>${t(e.nama)}</td><td>${t(e.nik)}</td><td>${t(e.status)}</td><td>${t(e.bagian)}</td><td>${t(e.line)}</td><td>${n}</td><td>${rp(n*RATE)}</td></tr>`;
+ }).join('');
+ const html=(rows||'<tr><td colspan="8">Tidak ada karyawan HL.</td></tr>')+`<tr><th colspan="7">TOTAL GAJI HL</th><th>${rp(total)}</th></tr>`;
+ $('hlInfo').textContent='Periode absensi '+a.split('-').reverse().join('/')+' s/d '+b.split('-').reverse().join('/')+' · '+rp(RATE)+' per hari hadir';
+ if(force||html!==lastHl){$('hlRows').innerHTML=html;lastHl=html;}
+}
+$('hlMonth').onchange=$('hlSearch').oninput=()=>renderHl(true);
+/* ---- CLAIM ---- */
+let claims=[],images=[],picked=null,busy=false;
+try{claims=JSON.parse(localStorage.getItem('HEDOM_CLAIMS'))||[]}catch(e){}
+function load(){return new Promise(res=>{
+ const cb='__claim'+Date.now()+Math.floor(Math.random()*1e6),sc=document.createElement('script');
+ const done=ok=>{clearTimeout(timer);sc.remove();delete window[cb];res(ok)};
+ const timer=setTimeout(()=>done(false),20000);
+ window[cb]=d=>{if(d.ok){claims=d.claims||[];try{localStorage.setItem('HEDOM_CLAIMS',JSON.stringify(claims))}catch(e){}draw();}done(d.ok)};
+ sc.onerror=()=>done(false);
+ sc.src=getGoogleUrl()+'?action=CLAIM_LIST&key='+GS_SYNC_KEY+'&callback='+cb;
+ document.head.appendChild(sc);
+});}
+function post(payload){
+ let f=$('clFrame');
+ if(!f){f=document.createElement('iframe');f.id=f.name='clFrame';f.hidden=true;document.body.appendChild(f);}
+ const form=document.createElement('form');form.method='POST';form.action=getGoogleUrl();form.target='clFrame';form.hidden=true;
+ const i=document.createElement('input');i.type='hidden';i.name='payload';
+ i.value=JSON.stringify({key:GS_SYNC_KEY,requestId:'CLM-'+Date.now(),user:currentUser,...payload});
+ form.appendChild(i);document.body.appendChild(form);form.submit();form.remove();
+}
+async function confirmSave(check){
+ for(let n=0;n<15;n++){await new Promise(r=>setTimeout(r,3000));if(await load()&&check())return true;}
+ return false;
+}
+const kurang=(a,b)=>Math.max(0,Number(a||0)-Number(b||0));
+const links=c=>String(c.LAMPIRAN||'').split(',').filter(Boolean).map(id=>`<img class="cl-zoom" tabindex="0" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w200" alt="Lampiran, klik untuk perbesar">`).join('');
+function draw(){
+ const open=claims.filter(c=>c['STATUS CLAIM']==='Open').length;
+ $('claimCount').textContent=open;$('claimCount').classList.toggle('hidden',!open);
+ $('clNo').value=claims.reduce((m,c)=>Math.max(m,+c.NO||0),0)+1;
+ if($('clRows').contains(document.activeElement))return;
+ $('clRows').innerHTML=claims.slice().reverse().map(c=>`<tr data-id="${t(c.ID)}" class="${c['STATUS CLAIM']==='Close'?'hl-close':''}"><td>${t(c.NO)}</td><td>${t(c.NAMA)}</td><td>${t(c.NIK)}</td><td>${t(c['STATUS KARYAWAN'])}</td><td>${t(c.BAGIAN)}</td><td>${t(c.LINE)}</td><td>${rp(c.STANDARD)}</td><td>${rp(c.ACTUAL)}</td><td>${rp(kurang(c.STANDARD,c.ACTUAL))}</td><td>${links(c)}</td><td><select ${ADMIN.includes(currentUser)?'':'disabled'}>${STATUS.map(x=>`<option${x===c['STATUS CLAIM']?' selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="11">Belum ada claim.</td></tr>';
+}
+$('clNama').onfocus=()=>{$('clList').innerHTML=employees.map(e=>`<option value="${t(e.nama)}">${t(e.nik)}</option>`).join('')};
+$('clNama').oninput=()=>{
+ const v=$('clNama').value.trim().toLowerCase();picked=employees.find(e=>String(e.nama).trim().toLowerCase()===v)||null;
+ $('clNik').value=picked?.nik||'';$('clStatusK').value=picked?.status||'';$('clBagian').value=picked?.bagian||'';$('clLine').value=picked?.line||'';
+};
+['clStd','clAct'].forEach(id=>$(id).oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')?rp(num(e.target.value)):'';$('clKurang').value=$('clStd').value?rp(kurang(num($('clStd').value),num($('clAct').value))):''});
+function shrink(file){return new Promise(res=>{
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.7))};
+ img.onerror=()=>{toast('Foto tidak bisa dibaca: '+file.name);res(null)};
+ img.src=url;
+});}
+const preview=()=>$('clPrev').innerHTML=images.map(u=>`<img src="${u}" alt="Foto">`).join('');
+async function add(files){for(const f of [...files]){if(images.length>=5)break;const u=await shrink(f);if(u)images.push(u);}preview();}
+const drop=$('clDrop');
+drop.onclick=e=>{if(e.target!==$('clFile'))$('clFile').click()};
+$('clFile').onchange=e=>{add(e.target.files).then(()=>e.target.value='')};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};
+$('clSave').onclick=async()=>{
+ if(busy)return;
+ const std=num($('clStd').value),act=num($('clAct').value);
+ if(!picked){toast('Pilih nama dari saran.');return;}
+ if(!std&&!act){toast('Isi Standard atau Actual Rp.');return;}
+ busy=true;$('clSave').disabled=true;$('clSave').textContent='Menyimpan…';
+ const id='CL-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),e=picked;
+ post({action:'CLAIM_SAVE',claim:{id,tanggal:new Date().toISOString(),nama:e.nama,nik:String(e.nik),status_karyawan:e.status,bagian:e.bagian,line:e.line,standard:std,actual:act,images:images.map(u=>u.split(',')[1])}});
+ if(await confirmSave(()=>claims.some(c=>c.ID===id))){
+  logUserAction('CLAIM BARU','CLAIM PENGGAJIAN',[e.nama,e.nik,id,'Open'].join(' • '));
+  images=[];preview();picked=null;['clNama','clNik','clStatusK','clBagian','clLine','clStd','clAct','clKurang'].forEach(x=>$(x).value='');toast('Claim tersimpan di server.');
+ }else toast('Belum terkonfirmasi server. Cek Apps Script, lalu coba lagi.');
+ busy=false;$('clSave').disabled=false;$('clSave').textContent='SIMPAN CLAIM';
+};
+$('clRows').onchange=async ev=>{
+ const c=claims.find(x=>x.ID===ev.target.closest('tr').dataset.id),status=ev.target.value;
+ if(!c||!ADMIN.includes(currentUser))return;
+ ev.target.blur();toast('Menyimpan status…');
+ post({action:'CLAIM_STATUS',claim:{id:c.ID,status}});
+ if(await confirmSave(()=>claims.some(x=>x.ID===c.ID&&x['STATUS CLAIM']===status))){logUserAction('UBAH STATUS','CLAIM PENGGAJIAN',[c.NAMA,c.NIK,c.ID,status].join(' • '));toast('Status tersimpan.');}
+ else{toast('Status gagal disimpan.');draw();}
+};
+window.openClaim=id=>{
+ box.classList.add('hidden');document.querySelector('.nav button[data-tab="claim"]').click();draw();
+ const row=[...document.querySelectorAll('#clRows tr[data-id]')].find(r=>r.dataset.id===id);
+ if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),4000);}
+};
+$('claimBtn').onclick=()=>{
+ $('claimList').innerHTML=claims.slice().sort((a,b)=>STATUS.indexOf(a['STATUS CLAIM'])-STATUS.indexOf(b['STATUS CLAIM'])).map(c=>`<button type="button" class="warn-item claim-item" data-id="${t(c.ID)}"><b>${t(c.NO)}. ${t(c.NAMA)}</b>NIK ${t(c.NIK)} · ${t(c['STATUS KARYAWAN'])} · ${t(c.BAGIAN)} · Line ${t(c.LINE)}<br>Standard ${rp(c.STANDARD)} · Actual ${rp(c.ACTUAL)} · Kurang ${rp(kurang(c.STANDARD,c.ACTUAL))}<br><small>${t(c['STATUS CLAIM'])}</small></button>`).join('')||'<p class="note">Belum ada claim.</p>';
+ box.classList.remove('hidden');load();
+};
+$('claimClose').onclick=()=>box.classList.add('hidden');
+$('claimList').onclick=ev=>{const b=ev.target.closest('.claim-item');if(b)openClaim(b.dataset.id)};
+document.querySelector('.nav button[data-tab="hl"]').addEventListener('click',()=>renderHl(true));
+document.querySelector('.nav button[data-tab="claim"]').addEventListener('click',()=>{draw();load()});
+let who='';
+renderHl(true);draw();load();
+setInterval(()=>{renderHl();if(who!==currentUser){who=currentUser;draw();}},2000);
+setInterval(()=>{if(!document.hidden&&!busy)load()},15000);
+})();
+</script>
+<style>
+#clRows img.cl-zoom,#clPrev img{cursor:zoom-in}
+#clLight{position:fixed;inset:0;z-index:10000;background:#000d;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#clLight.hidden{display:none!important}
+#clLight img{max-width:100%;max-height:100%;border-radius:8px}
+#clLight span{position:absolute;top:12px;right:18px;color:#fff;font-size:34px}
+#clLight p{position:absolute;bottom:10px;color:#fff;font-size:13px}
+</style>
+<div id="clLight" class="hidden" role="dialog" aria-modal="true" aria-label="Pratinjau lampiran"><span aria-hidden="true">✕</span><img alt="Lampiran"><p></p></div>
+<script>
+(()=>{
+const box=$('clLight'),big=box.querySelector('img'),info=box.querySelector('p');
+function open(el){
+ info.textContent='Memuat gambar…';
+ big.onload=()=>info.textContent='Klik di mana saja untuk menutup';
+ big.onerror=()=>info.textContent='Gambar gagal dimuat. Periksa koneksi atau izin berbagi.';
+ big.src=el.src.replace('sz=w200','sz=w1600');box.classList.remove('hidden');
+}
+const pick=e=>e.target.closest('#clRows img.cl-zoom,#clPrev img');
+document.addEventListener('click',e=>{const el=pick(e);if(el){e.preventDefault();e.stopPropagation();open(el)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.add('hidden');else if(e.key==='Enter'&&pick(e))open(pick(e))});
+box.onclick=()=>box.classList.add('hidden');
 })();
 </script>
 </body></html>
