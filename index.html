@@ -461,7 +461,9 @@ header{background:linear-gradient(110deg,#081a30,#123f6b)!important;border-botto
 </nav>
 <div class="notice-head" style="justify-content:flex-end;margin:-4px 0 10px">
  <button class="message-bell claim-bell" id="claimBtn" type="button" aria-label="Claim penggajian">💰 Claim Penggajian<span class="notice-count hidden" id="claimCount">0</span></button>
-<button class="message-bell warn-bell hidden" id="warnBtn" type="button" aria-label="Peringatan PMK belum dibuat">⚠️Status Pmk<span class="notice-count" id="warnCount">0</span></button>
+
+<button class="message-bell warn-bell" id="warnBtn" type="button" aria-label="Peringatan PMK belum dibuat">⚠️Status Pmk<span class="notice-count" id="warnCount">0</span></button>
+<button class="message-bell hadir-bell" id="hadirBtn" type="button">📋 Kehadiran</button>
 <button class="message-bell" id="messageBell" type="button" aria-label="Pesan aktivitas" title="Notifikasi aktivitas">✉️Aktivitas User<span class="notice-count hidden" id="noticeCount">0</span></button>
 </div>
 <div class="notice-panel hidden" id="noticePanel">
@@ -499,8 +501,8 @@ header{background:linear-gradient(110deg,#081a30,#123f6b)!important;border-botto
 <div class="scan-row">
 <div class="field f-month"><label>PILIH BULAN ABSENSI</label><input type="month" id="attMonth"></div>
 <div class="field f-date"><label>TANGGAL SCAN / INPUT</label><div style="display:flex;gap:6px;align-items:center"><input type="date" id="attDate" style="flex:1;min-width:0"><button class="btn primary" id="generateAttendance" type="button" style="white-space:nowrap;padding:9px 10px">⚡ GENERATE</button></div></div>
-<div class="field f-scan"><label>KETIK NAMA ATAU NIK YG TIDAK MASUK</label><input id="scanName" list="employeeList" placeholder="Scan barcode atau ketik nama..." autocomplete="off"><datalist id="employeeList"></datalist></div>
-<div class="field f-status"><label>KETERANGAN / STATUS ABSENSI</label><select id="scanStatus"><option value="√">HADIR</option><option value="S">SAKIT</option><option value="I">IZIN</option><option value="GH">GANTI HARI</option><option value="C">CUTI</option><option value="CTP">CUTI TANPA PROSEDUR</option><option value="A">ALFA</option></select></div>
+<div class="field f-scan"><label>Ketik Nama Atau Nik Tidak Masuk</label><input id="scanName" list="employeeList" placeholder="Ketik Nama Atau Nik Tidak Masuk" autocomplete="off"><datalist id="employeeList"></datalist></div>
+<div class="field f-status"><label>KETERANGAN / STATUS ABSENSI</label><select id="scanStatus"><option value="√">HADIR</option><option value="S">SAKIT</option><option value="I">IZIN</option><option value="GH">GANTI HARI</option><option value="C">CUTI</option><option value="CTP">CUTI TANPA PROSEDUR</option><option value="A">ALFA</option><option value="B">BARU</option><option value="R">RESIGN</option><option value="M">MUTASI</option></select></div>
 <div class="scan-actions"><button class="btn primary" id="markBtn">✓ SIMPAN STATUS</button><button class="btn light" id="clearScan">KOSONGKAN INPUT</button></div>
 </div>
 <p class="note scan-hint">Tekan ENTER setelah scan/ketik nama untuk mencatat hadir.</p>
@@ -1165,7 +1167,7 @@ function markPresent(){
  let official=getStatus(e.nama,d);
  if(official){toast(e.nama+' sudah tercatat '+(official.v==='GH'?'GANTI HARI':'CUTI')+' pada tanggal ini.');$('scanName').value='';return;}
  attendance[d]=attendance[d]||{};attendance[d][e.nik]=v;
- const labels={'√':'HADIR','S':'SAKIT','I':'IZIN','GH':'GANTI HARI','C':'CUTI','CTP':'CTP','A':'ALFA'};
+ const labels={'√':'HADIR','S':'SAKIT','I':'IZIN','GH':'GANTI HARI','C':'CUTI','CTP':'CTP','A':'ALFA','B':'BARU','R':'RESIGN','M':'MUTASI'};
  logUserAction('INPUT '+(labels[v]||v),'ABSENSI',e.nama+' • '+d+' • '+(labels[v]||v));
  persist();syncAfterSave();$('scanName').value='';$('scanStatus').value='√';renderAttendance();refreshEmployeeSuggestions();toast((labels[v]||v)+' tersimpan: '+e.nama);
 }
@@ -1216,7 +1218,7 @@ setSum('sumPKL',manpower.filter(e=>/\bPKL\b/.test(statusText(e))).length);
 Object.entries(dailyStatusCounts).forEach(([k,v])=>setSum('sum'+k,v));
 renderHolidayDates();
 $('attRows').innerHTML=rows.map(e=>{
-let total=0,cells=dayList.map(dt=>{let auto=getStatus(e.nama,dt),v=auto?auto.v:((attendance[dt]||{})[e.nik]||'');if(v==='√')total++;return `<td class="daycell ${String(v).trim()==='√'?'present-day':''} ${isHoliday(dt)?'holiday-col':(isWeekend(dt)?'weekend-col':'')}"><input class="day-input ${String(v).trim()==='√'?'present-checked':''} ${['GH','I','S','CTP','A','C'].includes(String(v).trim().toUpperCase())?'absence-orange':''}" type="text" inputmode="text" maxlength="4" aria-label="Status ${dt} ${esc(e.nama)}" title="${dt}" value="${esc(v)}" placeholder="-" ${auto?'readonly disabled':''} oninput="this.value=this.value.toUpperCase()" onchange="setDayStatus('${esc(e.nik)}','${dt}',this.value.trim().toUpperCase())"></td>`}).join('');
+let total=0,cells=dayList.map(dt=>{let auto=getStatus(e.nama,dt),v=auto?auto.v:((attendance[dt]||{})[e.nik]||'');if(v==='√')total++;return `<td class="daycell ${['B','R','M'].includes(String(v).trim().toUpperCase())?'brm-cell':''} ${String(v).trim()==='√'?'present-day':''} ${isHoliday(dt)?'holiday-col':(isWeekend(dt)?'weekend-col':'')}"><input class="day-input ${String(v).trim()==='√'?'present-checked':''} ${['GH','I','S','CTP','A','C'].includes(String(v).trim().toUpperCase())?'absence-orange':''}" type="text" inputmode="text" maxlength="4" aria-label="Status ${dt} ${esc(e.nama)}" title="${dt}" value="${esc(v)}" placeholder="-" ${auto?'readonly disabled':''} oninput="this.value=this.value.toUpperCase()" onchange="setDayStatus('${esc(e.nik)}','${dt}',this.value.trim().toUpperCase())"></td>`}).join('');
 return `<tr><td>${e.no}</td><td><b>${esc(e.nama)}</b></td><td>${esc(e.nik)}</td><td>${esc(e.status)}</td><td>${esc(e.bagian)}</td><td>${esc(e.line)}</td>${cells}<td class="present">${total}</td><td><button class="btn danger" style="padding:5px 8px;white-space:nowrap" onclick="deletePersonMonth('${esc(e.nik)}')">⌫ HAPUS BULAN</button></td></tr>`;
 }).join('');
 const groups={hadir:[],tidak:[],gh:[],cuti:[],izin:[],sakit:[],ctp:[],alfa:[]};
@@ -1714,7 +1716,7 @@ body.view-only input[disabled],body.view-only select[disabled],body.view-only te
 <script>
 /* Mode lihat saja untuk user GENERAL */
 (()=>{
-const OK='#tab-claim *,#claimBtn,#claimClose,.claim-item,.hl-claim,#hlMonth,#hlSearch,#warnBtn,#warnClose,.warn-item,[data-tab],[data-all],[data-close],[data-filter-type],[id$="FilterBar"] *,#histAll button,#attMonth,#attDate,#lineFilter,#attSearch,#toggleAbsent,#closeAbsentDashboard,#messageBell,#closeNotices,#markNoticesRead,#toggleResumeGH,#closeResumeGH';
+const OK='#hadirBtn,#hadirClose,#hadirMonth,#hadirSearch,#tab-claim *,#claimBtn,#claimClose,.claim-item,.hl-claim,#hlMonth,#hlSearch,#warnBtn,#warnClose,.warn-item,[data-tab],[data-all],[data-close],[data-filter-type],[id$="FilterBar"] *,#histAll button,#attMonth,#attDate,#lineFilter,#attSearch,#toggleAbsent,#closeAbsentDashboard,#messageBell,#closeNotices,#markNoticesRead,#toggleResumeGH,#closeResumeGH';
 const viewer=()=>currentUser==='GENERAL';
 const lock=()=>document.querySelectorAll('input,select,textarea,button').forEach(el=>{if(!el.disabled&&!el.matches(OK))el.disabled=true});
 const oldPersist=persist;
@@ -1732,7 +1734,7 @@ window.submitLogin=code=>{
 })();
 </script>
 <style>
-.warn-bell{background:#d71920!important;color:#fff;margin-right:8px;animation:warnBlink .9s infinite}
+.warn-bell{background:#d71920!important;color:#fff;margin-right:8px}.warn-bell.blink,.claim-bell.blink{animation:warnBlink .9s infinite}
 @keyframes warnBlink{50%{opacity:.35;box-shadow:0 0 0 7px #ff2b2b55}}
 .warn-bell.hidden,#warnModal.hidden{display:none!important}
 #warnModal{position:fixed;inset:0;z-index:9999;background:#06152999;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -1772,7 +1774,7 @@ function collect(){
 function refresh(){
  items=collect();
  $('warnCount').textContent=items.length;
- $('warnBtn').classList.toggle('hidden',!items.length);
+ $('warnBtn').classList.toggle('blink',items.length>0);$('warnCount').classList.toggle('hidden',!items.length);
  if(box.classList.contains('hidden'))return;
  $('warnList').innerHTML=items.map((x,i)=>`<button type="button" class="warn-item" data-index="${i}"><b>${txt(x.nama)}</b>NIK ${txt(x.nik)} · OFF ${x.iso.split('-').reverse().join('/')}<br><small>${x.left<0?'TERLAMBAT '+(-x.left)+' hari':x.left?'H-'+x.left:'Hari H'} · ${NAMES[x.type]}</small></button>`).join('')||'<p class="note">Tidak ada data yang perlu diingatkan.</p>';
 }
@@ -1868,7 +1870,7 @@ const kurang=(a,b)=>Math.max(0,Number(a||0)-Number(b||0));
 const links=c=>String(c.LAMPIRAN||'').split(',').filter(Boolean).map(id=>`<img class="cl-zoom" tabindex="0" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w200" alt="Lampiran, klik untuk perbesar">`).join('');
 function draw(){
  const open=claims.filter(c=>c['STATUS CLAIM']==='Open').length;
- $('claimCount').textContent=open;$('claimCount').classList.toggle('hidden',!open);
+ $('claimBtn').classList.toggle('blink',open>0);$('claimCount').textContent=open;$('claimCount').classList.toggle('hidden',!open);
  $('clNo').value=claims.reduce((m,c)=>Math.max(m,+c.NO||0),0)+1;
  if($('clRows').contains(document.activeElement))return;
  $('clRows').innerHTML=claims.slice().reverse().map(c=>`<tr data-id="${t(c.ID)}" class="${c['STATUS CLAIM']==='Close'?'hl-close':''}"><td>${t(c.NO)}</td><td>${t(c.NAMA)}</td><td>${t(c.NIK)}</td><td>${t(c['STATUS KARYAWAN'])}</td><td>${t(c.BAGIAN)}</td><td>${t(c.LINE)}</td><td>${rp(c.STANDARD)}</td><td>${rp(c.ACTUAL)}</td><td>${rp(kurang(c.STANDARD,c.ACTUAL))}</td><td>${links(c)}</td><td><select ${ADMIN.includes(currentUser)?'':'disabled'}>${STATUS.map(x=>`<option${x===c['STATUS CLAIM']?' selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="11">Belum ada claim.</td></tr>';
@@ -1956,6 +1958,54 @@ const pick=e=>e.target.closest('#clRows img.cl-zoom,#clPrev img');
 document.addEventListener('click',e=>{const el=pick(e);if(el){e.preventDefault();e.stopPropagation();open(el)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.add('hidden');else if(e.key==='Enter'&&pick(e))open(pick(e))});
 box.onclick=()=>box.classList.add('hidden');
+})();
+</script>
+<style>
+#monthlyTable td.brm-cell{background:#fee2e2!important}
+#monthlyTable td.brm-cell .day-input{background:#fecaca!important;color:#991b1b!important;border:1px solid #ef4444!important;font-weight:900!important}
+.hadir-bell{color:#fff!important;font-weight:800;margin-right:8px;animation:hadirBlink .42s linear infinite}
+@keyframes hadirBlink{0%,100%{background:#ff8a00}50%{background:#ffbc40;box-shadow:0 0 0 5px #ff8a0045}}
+#hadirModal{position:fixed;inset:0;z-index:9999;background:#06152999;display:flex;align-items:center;justify-content:center;padding:14px}
+#hadirModal.hidden{display:none!important}
+#hadirModal .warn-box{width:min(760px,100%);border-top-color:#ff8a00}
+.hadir-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.hadir-bar input{padding:8px;border:1px solid #c9d6e5;border-radius:8px}
+#hadirModal table{width:100%;border-collapse:collapse;font-size:12px}#hadirModal th,#hadirModal td{border:1px solid #d5e0ec;padding:6px;text-align:left;vertical-align:top}
+</style>
+<div id="hadirModal" class="hidden" role="dialog" aria-modal="true" aria-label="Rekap kehadiran">
+ <div class="warn-box">
+  <div class="warn-head"><h3>📋 Rekap Tidak Hadir</h3><button class="btn danger" id="hadirClose" type="button">Tutup</button></div>
+  <div class="hadir-bar"><input id="hadirMonth" type="month" aria-label="Bulan"><input id="hadirSearch" placeholder="Cari nama / NIK"></div>
+  <p id="hadirInfo" class="note"></p>
+  <div style="overflow-x:auto"><table><thead><tr><th>NO</th><th>NAMA / NIK</th><th>BAGIAN / LINE</th><th>TOTAL</th><th>RINCIAN</th></tr></thead><tbody id="hadirRows"></tbody></table></div>
+ </div>
+</div>
+<script>
+/* Rekap tidak hadir per bulan */
+(()=>{
+const box=$('hadirModal'),t=v=>String(v??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const NAMA={S:'Sakit',I:'Izin',GH:'Ganti Hari',C:'Cuti',CUTI:'Cuti',CTP:'CTP',A:'Alfa'};
+const local=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function draw(){
+ const m=$('hadirMonth').value,today=local(),q=$('hadirSearch').value.trim().toLowerCase();
+ const days=new Set(Object.keys(attendance));
+ [...gh,...cuti].forEach(x=>days.add(parseDate(x.tanggalOff)));
+ const list=[...days].filter(d=>String(d).startsWith(m)&&d<=today&&!holidayDates.includes(d)).sort();
+ const data=employees.filter(e=>String(e.nama||'').trim()&&(e.nama+' '+e.nik).toLowerCase().includes(q)).map(e=>{
+  const detail={};let total=0;
+  list.forEach(d=>{
+   const auto=getStatus(e.nama,d),v=String(auto?auto.v:(attendance[d]?.[e.nik]||'')).trim().toUpperCase();
+   if(!NAMA[v])return;
+   total++;(detail[NAMA[v]]=detail[NAMA[v]]||[]).push(d.slice(-2));
+  });
+  return {e,total,detail};
+ }).filter(x=>x.total).sort((a,b)=>b.total-a.total||String(a.e.nama).localeCompare(String(b.e.nama)));
+ $('hadirInfo').textContent=data.length+' orang tidak hadir · total '+data.reduce((n,x)=>n+x.total,0)+' hari';
+ $('hadirRows').innerHTML=data.map((x,i)=>`<tr><td>${i+1}</td><td><b>${t(x.e.nama)}</b><br>${t(x.e.nik)}</td><td>${t(x.e.bagian)}<br>${t(x.e.line)}</td><td><b>${x.total}</b></td><td>${Object.entries(x.detail).map(([k,v])=>`${k} ${v.length} (tgl ${v.join(', ')})`).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="5">Tidak ada data tidak hadir.</td></tr>';
+}
+$('hadirMonth').value=local().slice(0,7);
+$('hadirBtn').onclick=()=>{box.classList.remove('hidden');draw()};
+$('hadirClose').onclick=()=>box.classList.add('hidden');
+$('hadirMonth').onchange=$('hadirSearch').oninput=draw;
 })();
 </script>
 </body></html>
